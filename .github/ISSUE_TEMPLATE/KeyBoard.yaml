@@ -1,0 +1,100 @@
+name: 键盘产品支持请求
+description: 提交产品相关的问题或请求帮助
+title: "[支持]: "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢您提交问题！请填写以下信息以便我们更好地帮助您。
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: 产品名称
+      description: 请选择您需要帮助的产品
+      options:
+        - VoidWorks Nano
+        - VoidWorks Config 配置器
+    validations:
+      required: true
+
+  - type: dropdown
+    id: help_type
+    attributes:
+      label: 帮助类型
+      description: 您需要什么类型的帮助？
+      options:
+        - 功能问题
+        - Bug 报告
+        - 使用咨询
+        - 功能请求
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: product_a_version
+    attributes:
+      label: 固件版本号
+      description: 版本号在 菜单->固件版本，配置器相关问题可不填写
+      placeholder: "例如: v1.2.3"
+    validations:
+      required: false
+
+  - type: input
+    id: product_b_environment
+    attributes:
+      label: 使用的系统环境
+      placeholder: "例如: Windows 11, macOS 14"
+    validations:
+      required: false
+
+  # 通用字段
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请详细描述您遇到的问题或需要的帮助
+      placeholder: 请尽可能详细地描述...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤
+      description: 如果是 Bug，请提供重现步骤
+      placeholder: |
+        1. 第一步...
+        2. 第二步...
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      description: 您期望发生什么？
+    validations:
+      required: false
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 实际发生了什么？
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认事项
+      description: 提交前请确认以下事项
+      options:
+        - label: 我已经搜索过现有的 Issues，确认这不是重复问题
+          required: true
+        - label: 我已经阅读了相关文档
+          required: true
